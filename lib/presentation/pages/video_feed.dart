@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:video/presentation/widgets/feed_video_player.dart';
+import 'package:video/presentation/widgets/snap_scroll_physics.dart';
 
 class VideoFeed extends StatelessWidget {
   const VideoFeed({super.key});
@@ -19,9 +21,11 @@ class VideoFeed extends StatelessWidget {
                 return SizedBox(
                   width: double.infinity,
                   height: itemHeight,
-                  child: Container(
-                    color: Colors.green,
-                    child: Center(child: Text("CARD: $index")),
+                  child: FeedVideoPlayer(
+                    videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                    placeholderImage:
+                        'https://peach.blender.org/wp-content/uploads/bbb-splash.png',
+                    aspectRatio: 9 / 16,
                   ),
                 );
               },
@@ -31,56 +35,4 @@ class VideoFeed extends StatelessWidget {
       ),
     );
   }
-}
-
-class SnapScrollPhysics extends ScrollPhysics {
-  final double itemHeight;
-
-  const SnapScrollPhysics({required this.itemHeight, super.parent});
-
-  @override
-  SnapScrollPhysics applyTo(ScrollPhysics? ancestor) {
-    return SnapScrollPhysics(
-      itemHeight: itemHeight,
-      parent: buildParent(ancestor),
-    );
-  }
-
-  double _getTargetPixels(
-    ScrollMetrics position,
-    Tolerance tolerance,
-    double velocity,
-  ) {
-    double itemIndex = position.pixels / itemHeight;
-    if (velocity < -tolerance.velocity) {
-      itemIndex = itemIndex.floorToDouble();
-    } else if (velocity > tolerance.velocity) {
-      itemIndex = itemIndex.ceilToDouble();
-    } else {
-      itemIndex = itemIndex.roundToDouble();
-    }
-    return itemIndex * itemHeight;
-  }
-
-  @override
-  Simulation? createBallisticSimulation(
-    ScrollMetrics position,
-    double velocity,
-  ) {
-    final tolerance = this.tolerance;
-    final target = _getTargetPixels(position, tolerance, velocity);
-    if (target != position.pixels) {
-      return ScrollSpringSimulation(
-        spring,
-        position.pixels,
-        target,
-        velocity,
-        tolerance: tolerance,
-      );
-    }
-    return null;
-  }
-
-  @override
-  bool get allowImplicitScrolling => false;
 }
