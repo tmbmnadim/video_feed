@@ -14,7 +14,10 @@ class VideoPlayerNotifier extends Notifier<VideoPlayerState> {
   }
 
   Future<void> initialize() async {
-    try {} catch (e, s) {
+    try {
+      await state.playerController.initialize();
+      await state.playerController.setLooping(true);
+    } catch (e, s) {
       log("VideoPlayerNotifier<initialize>: $e", stackTrace: s);
     }
   }
@@ -22,12 +25,23 @@ class VideoPlayerNotifier extends Notifier<VideoPlayerState> {
   Future<void> play() async {
     try {
       if(!state.isInitialized) await initialize();
+      await state.playerController.play();
     } catch (e, s) {
-      log("VideoPlayerNotifier<initialize>: $e", stackTrace: s);
+      log("VideoPlayerNotifier<play>: $e", stackTrace: s);
     }
   }
 
-  Future<void> pause() async {}
+  Future<void> pause() async {
+    try {
+      if(!state.isInitialized) await initialize();
+      if(!state.isPlaying) {
+        log("VideoPlayerNotifier<pause>: Video is not playing!");
+        return;
+      }
+      await state.playerController.play();
+    } catch (e, s) {
+      log("VideoPlayerNotifier<pause>: $e", stackTrace: s);
+    }}
 
   Future<void> goto(int seconds) async {}
 }

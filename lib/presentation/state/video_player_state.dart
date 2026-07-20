@@ -10,21 +10,18 @@ enum VideoPlayerStatus {
 }
 
 class VideoPlayerState {
-  final VideoPlayerController _playerController;
-  const VideoPlayerState(VideoPlayerController playerController)
-    : _playerController = playerController;
+  final VideoPlayerController playerController;
+  const VideoPlayerState(this.playerController);
 
-  VideoPlayerValue get playerValue => _playerController.value;
+  VideoPlayerValue get playerValue => playerController.value;
 
-  bool get isLoading {
-    return playerValue.isBuffering || !playerValue.isInitialized;
-  }
+  bool get isLoading => playerValue.isBuffering || !playerValue.isInitialized;
 
-  bool get isInitialized {
-    return playerValue.isInitialized;
-  }
+  bool get isInitialized => playerValue.isInitialized;
 
-  VideoPlayerState copyWith({VideoPlayerController? playerController}) {_playerController.value;
-    return VideoPlayerState(_playerController);
+  bool get isPlaying => playerValue.isInitialized;
+
+  VideoPlayerState copyWith() {
+    return VideoPlayerState(playerController);
   }
 }
