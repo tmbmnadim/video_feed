@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:video/presentation/pages/video_feed.dart';
-import 'package:video/presentation/state/feed_video_controller.dart';
+import 'package:video/presentation/state/feed_video_notifier.dart';
+import 'package:video/presentation/state/feed_video_state.dart';
 
 final feedVideoProvider =
-    NotifierProvider.autoDispose<FeedVideoController, int>(
+    NotifierProvider.autoDispose<FeedVideoController, FeedVideoState>(
       FeedVideoController.new,
     );
 
@@ -17,6 +18,12 @@ class DemoScreen extends ConsumerWidget {
       appBar: AppBar(title: Text("Demo Player")),
       body: Column(
         children: [
+          SizedBox(width: double.infinity),
+          Text(
+            "Watch Videos",
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          SizedBox(height: 10,),
           ElevatedButton(
             onPressed: () {
               Navigator.of(

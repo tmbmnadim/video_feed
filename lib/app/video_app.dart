@@ -7,10 +7,12 @@ class VideoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Video',
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
-      home: ProviderScope(child: const DemoScreen()) ,
+    return ProviderScope(
+      child: MaterialApp(
+        title: 'Video',
+        theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
+        home: const DemoScreen(),
+      ),
     );
   }
 }

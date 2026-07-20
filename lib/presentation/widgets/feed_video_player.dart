@@ -9,11 +9,13 @@ class FeedVideoPlayer extends StatefulWidget {
   final String videoUrl;
   final String placeholderImage;
   final double aspectRatio;
+  final bool isActive;
   const FeedVideoPlayer({
     super.key,
     required this.videoUrl,
     required this.placeholderImage,
     required this.aspectRatio,
+    required this.isActive,
   });
 
   @override
@@ -30,29 +32,49 @@ class _FeedVideoPlayerState extends State<FeedVideoPlayer> {
     initializeVideoPlayer();
   }
 
-  void initializeVideoPlayer() {
+  @override
+  void didChangeDependencies() {
+    playPauseVideo();
+    super.didChangeDependencies();
+  }
+
+  void initializeVideoPlayer() async {
     try {
       final uri = Uri.tryParse(widget.videoUrl);
       if (uri == null) {
         throw Exception('Invalid video URL');
       }
-      _controller = VideoPlayerController.networkUrl(uri);
+
+      _controller = VideoPlayerController.networkUrl(uri)..setLooping(true);
+
       _initializeVideoPlayerFuture = _controller!.initialize();
-      _playVideoFuture = _initializeVideoPlayerFuture!.then((_) async {
-        SchedulerBinding.instance.addPostFrameCallback((_) async {
-          if (!mounted) return;
-          setState(() {});
-          await _controller!.play();
-          if (!mounted) return;
-          setState(() {});
-        });
-      });
+      await _initializeVideoPlayerFuture!;
+      
+
+      SchedulerBinding.instance.addPostFrameCallback((_) => setState(() {}));
+      _playVideoFuture = playPauseVideo();
     } catch (e, s) {
       log(
         'Error initializing video player for video ${widget.videoUrl}: $e',
         stackTrace: s,
       );
     }
+  }
+
+  Future<void> playPauseVideo() async {
+    if (widget.isActive &&
+        _controller!.value.isInitialized &&
+        !_controller!.value.isPlaying) {
+      print("Play the video");
+      await _controller!.play();
+    } else if (!_controller!.value.isInitialized) {
+      print("Uninitialized!");
+      return;
+    } else {
+      print("Pause the video");
+      await _controller!.pause();
+    }
+    SchedulerBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
   @override

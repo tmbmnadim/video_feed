@@ -19,6 +19,9 @@ class SnapScrollPhysics extends ScrollPhysics {
     double velocity,
   ) {
     double itemIndex = position.pixels / itemHeight;
+    if (position.pixels < 0) {
+      itemIndex = itemIndex.ceilToDouble();
+    }
     if (velocity < -tolerance.velocity) {
       itemIndex = itemIndex.floorToDouble();
     } else if (velocity > tolerance.velocity) {
