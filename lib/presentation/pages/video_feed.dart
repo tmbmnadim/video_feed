@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:video/presentation/state/feed_video_notifier.dart';
+import 'package:video/presentation/widgets/ex_feed_video_player.dart';
 import 'package:video/presentation/widgets/feed_video_player.dart';
 import 'package:video/presentation/widgets/snap_scroll_physics.dart';
 
