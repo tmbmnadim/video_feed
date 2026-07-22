@@ -1,25 +1,35 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:video/domain/entities/feed_video_details.dart';
 import 'package:video/presentation/state/video_player_notifier.dart';
+import 'package:video/presentation/widgets/feed_video_player_overlay.dart';
+import 'package:video/presentation/widgets/thumbnail_widget.dart';
 import 'package:video_player/video_player.dart';
 
 class FeedVideoPlayer extends ConsumerWidget {
-  final String videoUrl;
-  final String placeholderImage;
-  final double aspectRatio;
+  final FeedVideoDetails videoDetails;
   final bool isActive;
   const FeedVideoPlayer({
     super.key,
-    required this.videoUrl,
-    required this.placeholderImage,
-    required this.aspectRatio,
-    required this.isActive,
+    required this.videoDetails,
+    this.isActive = false,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final notifier = ref.read(videoPlayerProvider(videoUrl).notifier);
-    notifier.initialize();
+    final provider = videoPlayerProvider(videoDetails.videoUrl);
+    final notifier = ref.read(provider.notifier);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (isActive) {
+        notifier.play();
+      } else {
+        notifier.pause();
+      }
+    });
+
+    final aspectRatio = videoDetails.width / videoDetails.height;
     return SizedBox(
       width: double.infinity,
       height:
@@ -29,22 +39,31 @@ class FeedVideoPlayer extends ConsumerWidget {
       child: Center(
         child: Consumer(
           builder: (context, ref, _) {
-            final state = ref.watch(videoPlayerProvider(videoUrl));
-            if (state.isLoading) {
-              return CircularProgressIndicator.adaptive();
-            }
-            if (state.errorMessage != null || state.playerController == null) {
-              return Text(
-                state.errorMessage!,
-                style: TextStyle(color: Colors.red, fontSize: 16),
-              );
-            }
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            final state = ref.watch(provider);
+            return Stack(
+              alignment: Alignment.center,
               children: [
-                AspectRatio(
-                  aspectRatio: state.playerController!.value.aspectRatio,
-                  child: VideoPlayer(state.playerController!),
+                if (state.isLoading)
+                  ThumbnailWidget(
+                    aspectRatio: aspectRatio,
+                    placeholderImage: videoDetails.thumbnail,
+                  )
+                else if (state.errorMessage != null ||
+                    state.playerController == null)
+                  Text(
+                    state.errorMessage!,
+                    style: TextStyle(color: Colors.red, fontSize: 16),
+                  )
+                else
+                  AspectRatio(
+                    aspectRatio: state.playerController!.value.aspectRatio,
+                    child: VideoPlayer(state.playerController!),
+                  ),
+                FeedVideoPlayerOverlay(
+                  onPlayIconTap: notifier.togglePlay,
+                  isPlaying: state.isPlaying,
+                  caption: videoDetails.caption,
+                  controller: state.playerController,
                 ),
               ],
             );

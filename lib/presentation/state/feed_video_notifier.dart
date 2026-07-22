@@ -11,24 +11,21 @@ final feedVideoProvider =
 const _sampleVideos = [
   FeedVideoDetails(
     id: '1',
-    caption: 'Bee',
+    caption: 'Bee\n#bee #macro',
     hashtags: '#bee #macro',
     videoUrl: 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
     thumbnail: 'https://picsum.photos/id/1015/400/711',
+    width: 1280,
+    height: 720,
   ),
-  // FeedVideoDetails(
-  //   id: '2',
-  //   caption: 'Bee\n#bee #macro',
-  //   hashtags: '#bee #macro',
-  //   videoUrl: 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-  //   thumbnail: 'https://picsum.photos/id/1015/400/711',
-  // ),
   FeedVideoDetails(
     id: '3',
     caption: 'Butterfly',
     hashtags: '#butterfly #macro',
     videoUrl: 'https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4',
     thumbnail: 'https://picsum.photos/id/1016/400/711',
+    width: 1280,
+    height: 720,
   ),
   FeedVideoDetails(
     id: '4',
@@ -36,6 +33,8 @@ const _sampleVideos = [
     hashtags: '#bigbuckbunny #animation',
     videoUrl: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4',
     thumbnail: 'https://picsum.photos/id/1018/400/711',
+    width: 1280,
+    height: 720,
   ),
   FeedVideoDetails(
     id: '5',
@@ -43,6 +42,8 @@ const _sampleVideos = [
     hashtags: '#sintel #shortfilm',
     videoUrl: 'https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4',
     thumbnail: 'https://picsum.photos/id/1019/400/711',
+    width: 1280,
+    height: 720,
   ),
   FeedVideoDetails(
     id: '6',
@@ -50,6 +51,8 @@ const _sampleVideos = [
     hashtags: '#jellyfish #ocean',
     videoUrl: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4',
     thumbnail: 'https://picsum.photos/id/1024/400/711',
+    width: 1280,
+    height: 720,
   ),
   FeedVideoDetails(
     id: '7',
@@ -57,6 +60,8 @@ const _sampleVideos = [
     hashtags: '#bigbuckbunny #blender',
     videoUrl: 'https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4',
     thumbnail: 'https://picsum.photos/id/1025/400/711',
+    width: 1280,
+    height: 720,
   ),
 ];
 

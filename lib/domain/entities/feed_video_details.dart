@@ -4,6 +4,8 @@ class FeedVideoDetails {
   final String videoUrl;
   final String caption;
   final String hashtags;
+  final int width;
+  final int height;
 
   const FeedVideoDetails({
     required this.id,
@@ -11,6 +13,8 @@ class FeedVideoDetails {
     required this.videoUrl,
     required this.caption,
     required this.hashtags,
+    required this.width,
+    required this.height,
   });
 
   @override

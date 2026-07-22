@@ -35,10 +35,7 @@ class VideoFeed extends ConsumerWidget {
                         width: double.infinity,
                         height: itemHeight,
                         child: FeedVideoPlayer(
-                          videoUrl: video.videoUrl,
-                          placeholderImage: video.thumbnail,
-                          aspectRatio: 9 / 16,
-                          isActive: index == feedState.currentIdx,
+                          videoDetails: video,
                         ),
                       );
                     },
