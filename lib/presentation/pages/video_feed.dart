@@ -36,6 +36,7 @@ class VideoFeed extends ConsumerWidget {
                         height: itemHeight,
                         child: FeedVideoPlayer(
                           videoDetails: video,
+                          isActive: index == feedState.currentIdx,
                         ),
                       );
                     },
