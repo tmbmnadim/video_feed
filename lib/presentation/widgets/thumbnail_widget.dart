@@ -24,7 +24,13 @@ class ThumbnailWidget extends StatelessWidget {
             fit: BoxFit.cover,
           ),
         ),
-        child: CircularProgressIndicator.adaptive(),
+        child: Center(
+          child: Container(
+            decoration: BoxDecoration(color: Colors.red, shape: BoxShape.circle),
+            padding: EdgeInsets.all(30),
+            child: CircularProgressIndicator.adaptive(),
+          ),
+        ),
       ),
     );
   }
