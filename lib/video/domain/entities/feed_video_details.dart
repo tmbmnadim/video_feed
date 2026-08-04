@@ -3,7 +3,7 @@ class FeedVideoDetails {
   final String thumbnail;
   final String videoUrl;
   final String caption;
-  final String hashtags;
+  final List<String> hashtags;
   final bool isLive;
   final int width;
   final int height;

@@ -24,6 +24,25 @@ class VideoFeed extends ConsumerWidget {
               child: Consumer(
                 builder: (context, ref, _) {
                   final feedState = ref.watch(feedVideoProvider);
+                  if (feedState.isLoading && feedState.videos.isEmpty) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (feedState.error != null && feedState.videos.isEmpty) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('Failed to load videos: ${feedState.error}'),
+                          const SizedBox(height: 12),
+                          ElevatedButton(
+                            onPressed: () =>
+                                ref.read(feedVideoProvider.notifier).fetchVideos(),
+                            child: const Text('Retry'),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
                   return ListView.builder(
                     itemCount: feedState.videos.length,
                     itemExtent: itemHeight,
