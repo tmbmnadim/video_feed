@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:video/domain/entities/feed_video_details.dart';
-import 'package:video/presentation/state/video_player_notifier.dart';
-import 'package:video/presentation/widgets/feed_video_player_overlay.dart';
-import 'package:video/presentation/widgets/thumbnail_widget.dart';
+import 'package:video/video/domain/entities/feed_video_details.dart';
+import 'package:video/video/presentation/state/video_player_notifier.dart';
+import 'package:video/video/presentation/widgets/feed_video_player_overlay.dart';
+import 'package:video/video/presentation/widgets/thumbnail_widget.dart';
 import 'package:video_player/video_player.dart';
 
 class FeedVideoPlayer extends ConsumerWidget {

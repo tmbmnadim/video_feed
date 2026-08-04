@@ -4,6 +4,7 @@ class FeedVideoDetails {
   final String videoUrl;
   final String caption;
   final String hashtags;
+  final bool isLive;
   final int width;
   final int height;
 
@@ -14,6 +15,7 @@ class FeedVideoDetails {
     required this.caption,
     required this.hashtags,
     required this.width,
+    required this.isLive,
     required this.height,
   });
 

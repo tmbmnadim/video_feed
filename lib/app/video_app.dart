@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:video/presentation/pages/demo_screen.dart';
+import 'package:video/demo_screen.dart';
 
 class VideoApp extends StatelessWidget {
   const VideoApp({super.key});

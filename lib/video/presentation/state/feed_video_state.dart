@@ -1,4 +1,4 @@
-import 'package:video/domain/entities/feed_video_details.dart';
+import 'package:video/video/domain/entities/feed_video_details.dart';
 
 class FeedVideoState {
   final List<FeedVideoDetails> videos;

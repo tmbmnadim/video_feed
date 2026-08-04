@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:video/presentation/state/feed_video_notifier.dart';
-import 'package:video/presentation/widgets/ex_feed_video_player.dart';
-import 'package:video/presentation/widgets/feed_video_player.dart';
-import 'package:video/presentation/widgets/snap_scroll_physics.dart';
+import 'package:video/video/presentation/pages/live_screen.dart';
+import 'package:video/video/presentation/state/feed_video_notifier.dart';
+import 'package:video/video/presentation/widgets/feed_video_player.dart';
+import 'package:video/video/presentation/widgets/snap_scroll_physics.dart';
 
 class VideoFeed extends ConsumerWidget {
   const VideoFeed({super.key});
@@ -30,7 +30,29 @@ class VideoFeed extends ConsumerWidget {
                     physics: SnapScrollPhysics(itemHeight: itemHeight),
                     itemBuilder: (context, index) {
                       final video = feedState.videos[index];
-                      print("$index, ${feedState.currentIdx}");
+                      if (video.isLive) {
+                        return DecoratedBox(
+                          decoration: BoxDecoration(color: Colors.white),
+                          child: Column(
+                            children: [
+                              Text(
+                                'This is a live press the button below to join',
+                              ),
+                              ElevatedButton(
+                                onPressed: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          FeedLiveScreen(video: video),
+                                    ),
+                                  );
+                                },
+                                child: Text("Join Live"),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
                       return SizedBox(
                         width: double.infinity,
                         height: itemHeight,

@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:video/presentation/state/video_player_state.dart';
+import 'package:video/video/presentation/state/video_player_state.dart';
 import 'package:video_player/video_player.dart';
 
 final videoPlayerProvider = NotifierProvider.autoDispose

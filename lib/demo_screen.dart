@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:video/presentation/pages/video_feed.dart';
-import 'package:video/presentation/state/feed_video_notifier.dart';
-import 'package:video/presentation/state/feed_video_state.dart';
+import 'package:video/video/presentation/pages/video_feed.dart';
+import 'package:video/video/presentation/state/feed_video_notifier.dart';
+import 'package:video/video/presentation/state/feed_video_state.dart';
 
 final feedVideoProvider =
     NotifierProvider.autoDispose<FeedVideoController, FeedVideoState>(
