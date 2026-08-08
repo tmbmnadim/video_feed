@@ -25,6 +25,25 @@ class FeedVideoController extends Notifier<FeedVideoState> {
     }
   }
 
+  Future<void> fetchVideo(String videoId) async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final video = await ref.read(getVideoProvider)(videoId);
+      state = state.copyWith(selectedVideo: video, isLoading: false);
+    } catch (e) {
+      state = state.copyWith(isLoading: false, error: e.toString());
+    }
+  }
+
+  Future<void> checkHealth() async {
+    try {
+      final health = await ref.read(checkHealthProvider)();
+      state = state.copyWith(isHealthy: health.isOk);
+    } catch (_) {
+      state = state.copyWith(isHealthy: false);
+    }
+  }
+
   bool onNotification(ScrollNotification notification, double itemHeight) {
     state = state.copyWith(currentIdx: (notification.metrics.pixels / itemHeight).round());
     return true;
